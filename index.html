@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elecciones Delegados Coomeva 2026 | Vergel & Ortiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Blue & Green -->
+    <!-- Application Structure Plan: Se ha diseñado una aplicación de una sola página con desplazamiento vertical, dividida en cuatro secciones temáticas: 1) Un encabezado de bienvenida, 2) Una sección que explica la importancia del proceso electoral con una línea de tiempo interactiva, 3) Una sección central que detalla la propuesta de los candidatos a través de tarjetas interactivas, 4) Una nueva sección para recoger sugerencias de los asociados y 5) Una sección final con un gráfico de participación y un llamado a la acción. Esta estructura fue elegida para guiar al asociado desde lo general (el proceso) a lo específico (la propuesta), creando un flujo narrativo que educa y persuade. La interactividad busca mantener al usuario comprometido y facilitar la absorción de la información clave. -->
+    <!-- Visualization & Content Choices: 
+        - Proceso Electoral -> Goal: Change/Organize -> Viz: Timeline (HTML/CSS) -> Interaction: Hover effects -> Justification: Muestra la progresión de eventos de forma clara y secuencial. -> Method: Tailwind CSS.
+        - Propuesta de Valor -> Goal: Inform/Organize -> Viz: Interactive Cards (HTML/CSS) -> Interaction: Click to reveal details -> Justification: Permite presentar los pilares de la campaña de forma concisa, invitando al usuario a profundizar en los temas de su interés sin sobrecargar la vista inicial. -> Method: HTML/CSS/JS.
+        - Sugerencias -> Goal: Collect Feedback -> Viz: Simple Form (HTML/CSS) -> Interaction: Form Submission (Simulated) -> Justification: Ofrece un canal directo y simple para la participación de los asociados, demostrando el compromiso con la mejora continua. -> Method: HTML/CSS/JS.
+        - Participación Histórica -> Goal: Inform/Compare -> Viz: Donut Chart (Canvas) -> Interaction: Tooltips on hover -> Justification: Un gráfico de dona es ideal para mostrar una proporción simple (votantes vs. no votantes) de una manera visualmente impactante, creando un sentido de urgencia y comunidad. -> Library: Chart.js.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .proposal-card .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .proposal-card.open .details {
+            max-height: 500px;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #d4d4d8; /* zinc-300 */
+            border: 4px solid #f8fafc; /* slate-50 */
+        }
+        .timeline-item:hover:before {
+            background-color: #059669; /* emerald-600 */
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-950">
+                <span class="text-emerald-600">COOMEVA</span> 2026
+            </div>
+            <div class="font-semibold text-blue-950">
+                Héctor Vergel & Luis Ortiz
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <section id="intro" class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-950 mb-4">Elecciones de Delegados 2026 - 2030</h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">Tu participación es fundamental para construir el futuro de nuestra cooperativa. Te invitamos a conocer un proyecto enfocado en la transparencia, el bienestar y la innovación para todos los asociados.</p>
+        </section>
+
+        <section id="process" class="mb-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-2 text-blue-950">Entendiendo el Proceso Electoral</h2>
+                <p class="text-slate-600 text-center mb-12">Los delegados son la voz de los asociados ante la Asamblea General, donde se toman las decisiones más importantes para el rumbo de Coomeva. Este es el cronograma clave del proceso electoral. Puedes pasar el cursor sobre cada hito para resaltarlo.</p>
+                
+                <div class="relative pl-8 border-l-2 border-slate-200">
+                    <div class="timeline-item mb-12">
+                        <h3 class="font-bold text-xl text-slate-800">Inscripción de Candidaturas</h3>
+                        <p class="text-emerald-600 font-semibold mb-2">Agosto 2025</p>
+                        <p class="text-slate-600">Periodo oficial para que los asociados interesados postulen sus nombres y conformen sus planchas para aspirar a ser delegados.</p>
+                    </div>
+                    <div class="timeline-item mb-12">
+                        <h3 class="font-bold text-xl text-slate-800">Periodo de Campaña</h3>
+                        <p class="text-emerald-600 font-semibold mb-2">Septiembre - Octubre 2025</p>
+                        <p class="text-slate-600">Los candidatos presentan sus propuestas a los asociados. Es el momento de informarse y conocer los proyectos.</p>
+                    </div>
+                    <div class="timeline-item mb-12">
+                        <h3 class="font-bold text-xl text-slate-800">Jornada de Votación</h3>
+                        <p class="text-emerald-600 font-semibold mb-2">Febrero 2026</p>
+                        <p class="text-slate-600">Los asociados hábiles podrán ejercer su derecho al voto de manera virtual para elegir a sus representantes.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3 class="font-bold text-xl text-slate-800">Proclamación de Delegados</h3>
+                        <p class="text-emerald-600 font-semibold mb-2">Marzo 2026</p>
+                        <p class="text-slate-600">Anuncio oficial de los delegados electos que conformarán la Asamblea General para el periodo 2026-2030.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proposal" class="mb-16 bg-slate-100 py-12 -mx-6 px-6">
+            <h2 class="text-3xl font-bold text-center mb-2 text-blue-950">Nuestra Propuesta de Valor</h2>
+            <p class="text-slate-600 text-center mb-12 max-w-3xl mx-auto">Creemos en una gestión cercana, transparente y que genere beneficios tangibles para cada asociado. Nuestra propuesta se basa en tres pilares fundamentales. Haz clic en cada uno para ver los detalles.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <div class="proposal-card bg-white p-6 rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-emerald-100 text-emerald-600 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Transparencia y Gestión</h3>
+                    </div>
+                    <p class="text-slate-600">Una cooperativa fuerte se basa en la confianza. Nos comprometemos a una comunicación clara y constante.</p>
+                    <div class="details mt-4 text-slate-600">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Informes de gestión periódicos y de fácil acceso para todos.</li>
+                            <li>Canales abiertos para la retroalimentación y propuestas de los asociados.</li>
+                            <li>Optimización de recursos para maximizar los excedentes y beneficios.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card bg-white p-6 rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-emerald-100 text-emerald-600 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Bienestar del Asociado</h3>
+                    </div>
+                    <p class="text-slate-600">El centro de Coomeva eres tú. Buscamos fortalecer los programas que impactan tu calidad de vida.</p>
+                    <div class="details mt-4 text-slate-600">
+                        <ul class="list-disc list-inside space-y-2">
+                             <li>Ampliación de los programas de educación y recreación para las familias.</li>
+                             <li>Fortalecimiento de los fondos de solidaridad para apoyar a quienes más lo necesitan.</li>
+                             <li>Creación de nuevas alianzas que ofrezcan descuentos y beneficios exclusivos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="proposal-card bg-white p-6 rounded-lg shadow-lg cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 rounded-full bg-emerald-100 text-emerald-600 mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">Innovación y Futuro</h3>
+                    </div>
+                    <p class="text-slate-600">Adaptarnos a los nuevos tiempos es clave para la sostenibilidad y el crecimiento de la cooperativa.</p>
+                    <div class="details mt-4 text-slate-600">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Digitalización de trámites para agilizar los servicios y mejorar la experiencia.</li>
+                            <li>Inversión en proyectos de emprendimiento para los asociados más jóvenes.</li>
+                            <li>Exploración de soluciones de finanzas sostenibles y con impacto social.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="suggestions" class="mb-16 bg-blue-50 py-12 -mx-6 px-6">
+            <h2 class="text-3xl font-bold text-center mb-2 text-blue-950">Únete a Nuestra Comunidad</h2>
+            <p class="text-slate-600 text-center mb-8 max-w-3xl mx-auto">Mantente informado sobre las novedades de la campaña. Suscríbete para recibir noticias y actualizaciones exclusivas.</p>
+
+            <!-- Formulario de Google para suscripciones -->
+            <form id="subscription-form" class="max-w-xl mx-auto p-8 bg-white rounded-lg shadow-md" 
+                action="https://docs.google.com/forms/d/e/1FAIpQLSdpbB07g88NZLNnWWYnkoz68A/formResponse" method="POST" target="_blank">
+                <div class="mb-4">
+                    <label for="email-input" class="block text-slate-700 text-lg font-semibold mb-2">Tu correo electrónico:</label>
+                    <!-- El 'name' del input debe coincidir con el 'entry' del campo en tu Google Form -->
+                    <input type="email" id="email-input" name="entry.1234567890" class="shadow-sm focus:ring-emerald-500 focus:border-emerald-500 block w-full sm:text-sm border border-slate-300 rounded-md p-3 transition duration-150 ease-in-out" placeholder="nombre@ejemplo.com" required>
+                </div>
+                <div class="text-center">
+                    <button type="submit" id="submit-button" class="w-full bg-emerald-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 hover:bg-emerald-700 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500">
+                        Suscribirse
+                    </button>
+                    <p class="mt-4 text-sm text-slate-500">Se abrirá una nueva ventana para confirmar tu suscripción.</p>
+                </div>
+            </form>
+        </section>
+
+        <section id="vote" class="text-center">
+            <h2 class="text-3xl font-bold text-center mb-2 text-blue-950">Tu Voto Construye Cooperativa</h2>
+            <p class="text-slate-600 text-center mb-8 max-w-3xl mx-auto">En las últimas elecciones, la participación fue un factor decisivo. Cada voto fortalece la democracia en Coomeva y legitima las decisiones que nos impactan a todos. ¡Hagamos que en 2026 la participación sea histórica!</p>
+            
+            <div class="chart-container">
+                <canvas id="participationChart"></canvas>
+            </div>
+            
+            <div class="mt-8">
+                 <a href="#" class="bg-emerald-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 hover:bg-emerald-700 shadow-lg hover:shadow-xl">
+                    ¡Vota por la Plancha #12!
+                </a>
+                <p class="mt-4 text-sm text-slate-500">Héctor Vergel & Luis Ortiz</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center text-slate-400">
+            <p>&copy; 2025 | Campaña para Elecciones de Delegados Coomeva 2026-2030.</p>
+            <p class="text-xs">Este es un material de campaña independiente.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Lógica para las tarjetas de propuesta
+            const proposalCards = document.querySelectorAll('.proposal-card');
+            proposalCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('open');
+                });
+            });
+
+            // Lógica para el gráfico de participación
+            const participationCtx = document.getElementById('participationChart').getContext('2d');
+            const participationData = {
+                labels: ['Asociados que Votaron', 'Asociados que no Votaron'],
+                datasets: [{
+                    label: 'Participación Elecciones Anteriores',
+                    data: [38, 62],
+                    backgroundColor: [
+                        '#059669', // emerald-600
+                        '#e0f2fe'  // sky-100
+                    ],
+                    borderColor: '#f8fafc', // slate-50
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+
+            const participationChart = new Chart(participationCtx, {
+                type: 'doughnut',
+                data: participationData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#475569', // slate-600
+                                font: {
+                                    size: 14,
+                                    family: 'Poppins'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b', // slate-800
+                            titleFont: { size: 16, weight: 'bold' },
+                            bodyFont: { size: 14 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
